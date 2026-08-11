@@ -1,0 +1,57 @@
+{
+  "info": {
+    "name": "Produtos API",
+    "description": "Coleção para testar a API REST de gerenciamento de produtos",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" }
+  ],
+  "item": [
+    {
+      "name": "Listar todos os produtos",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/produtos"
+      }
+    },
+    {
+      "name": "Buscar produto por ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/produtos/1"
+      }
+    },
+    {
+      "name": "Criar novo produto",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Monitor 24 polegadas\",\n  \"descricao\": \"Monitor Full HD IPS\",\n  \"preco\": 899.9,\n  \"quantidade\": 8\n}"
+        },
+        "url": "{{baseUrl}}/produtos"
+      }
+    },
+    {
+      "name": "Atualizar produto",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"preco\": 799.9,\n  \"quantidade\": 10\n}"
+        },
+        "url": "{{baseUrl}}/produtos/1"
+      }
+    },
+    {
+      "name": "Excluir produto",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/produtos/2"
+      }
+    }
+  ]
+}
